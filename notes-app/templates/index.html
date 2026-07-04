@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}As minhas notas{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Nova nota</h1>
+  <form method="post">
+    <textarea name="text" placeholder="Escreva a sua nota..." required autofocus></textarea>
+    <button type="submit">Guardar</button>
+  </form>
+</div>
+
+{% if notes %}
+  {% for note in notes %}
+    <div class="card">
+      <div class="note-header">
+        <span class="note-date">🕒 {{ note.created_at }}</span>
+        <form method="post" action="{{ url_for('delete_note', note_id=note.id) }}"
+              onsubmit="return confirm('Apagar esta nota?');">
+          <button type="submit" class="danger">Apagar</button>
+        </form>
+      </div>
+      <p class="note-text">{{ note.text }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p class="empty">Ainda não tem notas. Escreva a primeira! ✍️</p>
+{% endif %}
+{% endblock %}

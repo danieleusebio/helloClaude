@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Registar — Notas{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Criar conta</h1>
+  <form method="post">
+    <label for="username">Utilizador</label>
+    <input type="text" id="username" name="username" required autofocus>
+    <label for="password">Palavra-passe</label>
+    <input type="password" id="password" name="password" required minlength="4">
+    <button type="submit">Registar</button>
+  </form>
+</div>
+<p class="muted-link">Já tem conta? <a href="{{ url_for('login') }}">Entrar</a></p>
+{% endblock %}
